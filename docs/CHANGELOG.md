@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Updated
+
+- Updated NuGet packages (.NET 10.0.15 servicing wave).
+- **`Microsoft.Data.SqlClient`** — `7.1.1` → `8.0.0`. No change is needed in this package or in code
+  that uses it, but two of the driver's defaults differ and apply to every connection it opens:
+  - Waiting for a pooled connection now counts against `Connect Timeout`. Under pool contention an
+    open can time out sooner than it did, because login no longer starts with a fresh full budget.
+    The driver's `Switch.Microsoft.Data.SqlClient.UseOverallConnectTimeoutForPoolWait` switch, set
+    to `false` before first use, restores the separate budgets.
+  - `MultiSubnetFailover` defaults to `true` for eligible TCP connections when the connection
+    string does not set it.
+- Removed the direct `System.Security.Cryptography.Pkcs` reference. It lifted the version the
+  driver resolved to a patched one; the driver now requires `10.0.15` itself.
+
 ## [1.1.8] - 2026-10-26
 
 ### Updated
